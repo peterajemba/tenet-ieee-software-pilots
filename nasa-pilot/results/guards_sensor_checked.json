@@ -1,0 +1,30 @@
+{
+ "set": "sensor_checked.tenet",
+ "events_without_guard": [],
+ "conflicts": [
+  {
+   "state": "Nominal",
+   "a": [
+    "Support not requested",
+    "Transition",
+    [
+     "FSM-011"
+    ]
+   ],
+   "b": [
+    "Limits Exceeded",
+    "Fault",
+    [
+     "FSM-010"
+    ]
+   ],
+   "witness": {
+    "request": false,
+    "limits": true,
+    "mode": false
+   },
+   "assignments": 2
+  }
+ ],
+ "overlaps_with_open_cells": 8
+}

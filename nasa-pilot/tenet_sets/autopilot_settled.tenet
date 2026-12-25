@@ -1,0 +1,162 @@
+# Tenet translation of the English text of the Lockheed Martin FSM challenge
+# (autopilot part), as published in NASA FRET's LMCPS case study.
+# Translated by hand for the pilot. Each requirement keeps the English meaning;
+# settled from NASA's published repairs (LMCPS v2 formulas); the state table lists every combination of the inputs, and cells no source settles are set to Same by the pilot author.
+Tenet: 0.1
+System: Autopilot
+
+Glossary:
+  Autopilot: the autopilot mode logic; on every step it reads its current state and the inputs and sets its next state.
+  Pilot: the pilot of the aircraft.
+  Control: the Pilot has control of the aircraft; the standby input is true.
+  Failure: the apfail input is true.
+  Good: the sensor data is good; the good input is true.
+  Supported: the system is supported; the supported input is true.
+  Limits Exceeded: the limits input is true; sensor limits are exceeded.
+  Pullup: the pullup output.
+  Transition: an autopilot state.
+  Nominal: an autopilot state.
+  Maneuver: an autopilot state.
+  Standby: an autopilot state.
+
+States: Transition, Nominal, Maneuver, Standby
+Events: standby off / apfail off / good off / supported off, standby off / apfail off / good off / supported on, standby off / apfail off / good on / supported off, standby off / apfail off / good on / supported on, standby off / apfail on / good off / supported off, standby off / apfail on / good off / supported on, standby off / apfail on / good on / supported off, standby off / apfail on / good on / supported on, standby on / apfail off / good off / supported off, standby on / apfail off / good off / supported on, standby on / apfail off / good on / supported off, standby on / apfail off / good on / supported on, standby on / apfail on / good off / supported off, standby on / apfail on / good off / supported on, standby on / apfail on / good on / supported off, standby on / apfail on / good on / supported on
+
+State table:
+  Transition | standby off / apfail off / good off / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Transition | standby off / apfail off / good off / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Transition | standby off / apfail off / good on / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Transition | standby off / apfail off / good on / supported on | Nominal | FSM-003
+  Transition | standby off / apfail on / good off / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Transition | standby off / apfail on / good off / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Transition | standby off / apfail on / good on / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Transition | standby off / apfail on / good on / supported on | Nominal | FSM-003
+  Transition | standby on / apfail off / good off / supported off | Standby | FSM-002
+  Transition | standby on / apfail off / good off / supported on | Standby | FSM-002
+  Transition | standby on / apfail off / good on / supported off | Standby | FSM-002
+  Transition | standby on / apfail off / good on / supported on | Standby | FSM-002
+  Transition | standby on / apfail on / good off / supported off | Standby | FSM-002
+  Transition | standby on / apfail on / good off / supported on | Standby | FSM-002
+  Transition | standby on / apfail on / good on / supported off | Standby | FSM-002
+  Transition | standby on / apfail on / good on / supported on | Standby | FSM-002
+  Nominal | standby off / apfail off / good off / supported off | Maneuver | FSM-004
+  Nominal | standby off / apfail off / good off / supported on | Maneuver | FSM-004
+  Nominal | standby off / apfail off / good on / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Nominal | standby off / apfail off / good on / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Nominal | standby off / apfail on / good off / supported off | Maneuver | FSM-004
+  Nominal | standby off / apfail on / good off / supported on | Maneuver | FSM-004
+  Nominal | standby off / apfail on / good on / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Nominal | standby off / apfail on / good on / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Nominal | standby on / apfail off / good off / supported off | Standby | FSM-005
+  Nominal | standby on / apfail off / good off / supported on | Standby | FSM-005
+  Nominal | standby on / apfail off / good on / supported off | Standby | FSM-005
+  Nominal | standby on / apfail off / good on / supported on | Standby | FSM-005
+  Nominal | standby on / apfail on / good off / supported off | Standby | FSM-005
+  Nominal | standby on / apfail on / good off / supported on | Standby | FSM-005
+  Nominal | standby on / apfail on / good on / supported off | Standby | FSM-005
+  Nominal | standby on / apfail on / good on / supported on | Standby | FSM-005
+  Maneuver | standby off / apfail off / good off / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby off / apfail off / good off / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby off / apfail off / good on / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby off / apfail off / good on / supported on | Transition | FSM-007
+  Maneuver | standby off / apfail on / good off / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby off / apfail on / good off / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby off / apfail on / good on / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby off / apfail on / good on / supported on | Transition | FSM-007
+  Maneuver | standby on / apfail off / good off / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby on / apfail off / good off / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby on / apfail off / good on / supported off | Standby | FSM-006
+  Maneuver | standby on / apfail off / good on / supported on | Standby | FSM-006
+  Maneuver | standby on / apfail on / good off / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby on / apfail on / good off / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Maneuver | standby on / apfail on / good on / supported off | Standby | FSM-006
+  Maneuver | standby on / apfail on / good on / supported on | Standby | FSM-006
+  Standby | standby off / apfail off / good off / supported off | Transition | FSM-008
+  Standby | standby off / apfail off / good off / supported on | Transition | FSM-008
+  Standby | standby off / apfail off / good on / supported off | Transition | FSM-008
+  Standby | standby off / apfail off / good on / supported on | Transition | FSM-008
+  Standby | standby off / apfail on / good off / supported off | Maneuver | FSM-009
+  Standby | standby off / apfail on / good off / supported on | Maneuver | FSM-009
+  Standby | standby off / apfail on / good on / supported off | Maneuver | FSM-009
+  Standby | standby off / apfail on / good on / supported on | Maneuver | FSM-009
+  Standby | standby on / apfail off / good off / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Standby | standby on / apfail off / good off / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Standby | standby on / apfail off / good on / supported off | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Standby | standby on / apfail off / good on / supported on | Same | | no requirement settles this cell; Same is the pilot author's assumption
+  Standby | standby on / apfail on / good off / supported off | Maneuver | FSM-009
+  Standby | standby on / apfail on / good off / supported on | Maneuver | FSM-009
+  Standby | standby on / apfail on / good on / supported off | Maneuver | FSM-009
+  Standby | standby on / apfail on / good on / supported on | Maneuver | FSM-009
+
+ID: FSM-001
+Text: WHILE the Pilot is not in Control and the system is Supported and no Failure is present, WHEN Limits Exceeded is true, the Autopilot shall set Pullup.
+Pattern: Complex
+Source: LMCPS FSM challenge, FSM-001
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Table: none, because Pullup is an output, not an autopilot state.
+Verify: Test: with the Pilot not in Control, the system Supported and no Failure, set Limits Exceeded; Pullup is set.
+
+ID: FSM-002
+Text: WHILE the Autopilot is in Transition and the Pilot is in Control, the Autopilot shall change to Standby.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-002
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Verify: Test: in Transition with the Pilot in Control, one step later the Autopilot is in Standby.
+
+ID: FSM-003
+Text: WHILE the Autopilot is in Transition and the Pilot is not in Control and the system is Supported and the sensor data is Good, the Autopilot shall change to Nominal.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-003
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Verify: Test: in Transition with the Pilot not in Control, the system Supported and the sensor data Good, one step later the Autopilot is in Nominal.
+
+ID: FSM-004
+Text: WHILE the Autopilot is in Nominal and the Pilot is not in Control and the sensor data is not Good, the Autopilot shall change to Maneuver.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-004 (no English in the source; written from FRET's formula)
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Verify: Test: in Nominal with the Pilot not in Control and the sensor data not Good, one step later the Autopilot is in Maneuver.
+
+ID: FSM-005
+Text: WHILE the Autopilot is in Nominal and the Pilot is in Control, the Autopilot shall change to Standby.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-005
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Verify: Test: in Nominal with the Pilot in Control, one step later the Autopilot is in Standby.
+
+ID: FSM-006
+Text: WHILE the Autopilot is in Maneuver and the Pilot is in Control and the sensor data is Good, the Autopilot shall change to Standby.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-006
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Verify: Test: in Maneuver with the Pilot in Control and the sensor data Good, one step later the Autopilot is in Standby.
+
+ID: FSM-007
+Text: WHILE the Autopilot is in Maneuver and the Pilot is not in Control and the system is Supported and the sensor data is Good, the Autopilot shall change to Transition.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-007 (the English names the state PULLUP; settled as Maneuver from FRET's formula)
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Verify: Test: in Maneuver with the Pilot not in Control, the system Supported and the sensor data Good, one step later the Autopilot is in Transition.
+
+ID: FSM-008
+Text: WHILE the Autopilot is in Standby and the Pilot is not in Control and no Failure is present, the Autopilot shall change to Transition.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-008
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Verify: Test: in Standby with the Pilot not in Control and no Failure, one step later the Autopilot is in Transition.
+
+ID: FSM-009
+Text: WHILE the Autopilot is in Standby, IF a Failure is present, THEN the Autopilot shall change to Maneuver.
+Pattern: Complex
+Source: LMCPS FSM challenge, FSM-009
+Why: From the LMCPS FSM challenge; the source gives no reason.
+Risk: High
+Verify: Test: in Standby with a Failure, one step later the Autopilot is in Maneuver.

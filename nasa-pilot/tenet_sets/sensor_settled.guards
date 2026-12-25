@@ -1,0 +1,9 @@
+Inputs: request, limits, mode
+request off / limits off / mode off: not request and not limits and not mode
+request off / limits off / mode on: not request and not limits and mode
+request off / limits on / mode off: not request and limits and not mode
+request off / limits on / mode on: not request and limits and mode
+request on / limits off / mode off: request and not limits and not mode
+request on / limits off / mode on: request and not limits and mode
+request on / limits on / mode off: request and limits and not mode
+request on / limits on / mode on: request and limits and mode

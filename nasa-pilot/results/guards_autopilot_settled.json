@@ -1,0 +1,6 @@
+{
+ "set": "autopilot_settled.tenet",
+ "events_without_guard": [],
+ "conflicts": [],
+ "overlaps_with_open_cells": 0
+}

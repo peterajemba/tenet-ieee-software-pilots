@@ -1,0 +1,73 @@
+Tenet: 0.1
+System: Sensor
+
+Glossary:
+  Sensor: the sensor mode logic; on every step it reads its current state and the inputs and sets its next state.
+  Autopilot: the autopilot mode logic.
+  Support: the autopilot is requesting support; the request input is true.
+  Limits Exceeded: the limits input is true; sensor limits are exceeded.
+  Mode: the autopilot reports the correct active mode; the mode input is true.
+  Nominal: a sensor state.
+  Fault: a sensor state.
+  Transition: a sensor state.
+
+States: Nominal, Fault, Transition
+Events: request off / limits off / mode off, request off / limits off / mode on, request off / limits on / mode off, request off / limits on / mode on, request on / limits off / mode off, request on / limits off / mode on, request on / limits on / mode off, request on / limits on / mode on
+
+State table:
+  Nominal | request off / limits off / mode off | Transition | FSM-011
+  Nominal | request off / limits off / mode on | Transition | FSM-011
+  Nominal | request off / limits on / mode off | Fault | FSM-010
+  Nominal | request off / limits on / mode on | Fault | FSM-010
+  Nominal | request on / limits off / mode off | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Nominal | request on / limits off / mode on | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Nominal | request on / limits on / mode off | Fault | FSM-010
+  Nominal | request on / limits on / mode on | Fault | FSM-010
+  Fault | request off / limits off / mode off | Transition | FSM-012
+  Fault | request off / limits off / mode on | Transition | FSM-012
+  Fault | request off / limits on / mode off | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Fault | request off / limits on / mode on | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Fault | request on / limits off / mode off | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Fault | request on / limits off / mode on | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Fault | request on / limits on / mode off | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Fault | request on / limits on / mode on | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Transition | request off / limits off / mode off | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Transition | request off / limits off / mode on | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Transition | request off / limits on / mode off | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Transition | request off / limits on / mode on | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Transition | request on / limits off / mode off | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Transition | request on / limits off / mode on | Nominal | FSM-013
+  Transition | request on / limits on / mode off | Same | | no requirement settles this cell; Same is an assumption, not a requirement
+  Transition | request on / limits on / mode on | Nominal | FSM-013
+
+ID: FSM-010
+Text: WHILE the Sensor is in Nominal, IF Limits Exceeded is true, THEN the Sensor shall change to Fault.
+Pattern: Complex
+Source: FSM requirements, FSM-010
+Why: The source gives no reason.
+Risk: High
+Verify: Test: in Nominal with Limits Exceeded, one step later the Sensor is in Fault.
+
+ID: FSM-011
+Text: WHILE the Sensor is in Nominal and the Autopilot is not requesting Support and Limits Exceeded is false, the Sensor shall change to Transition.
+Pattern: State
+Source: FSM requirements, FSM-011
+Why: The source gives no reason.
+Risk: High
+Verify: Test: in Nominal with no request for Support and limits not exceeded, one step later the Sensor is in Transition.
+
+ID: FSM-012
+Text: WHILE the Sensor is in Fault and the Autopilot is not requesting Support and Limits Exceeded is false, the Sensor shall change to Transition.
+Pattern: State
+Source: FSM requirements, FSM-012
+Why: The source gives no reason.
+Risk: High
+Verify: Test: in Fault with no request for Support and limits not exceeded, one step later the Sensor is in Transition.
+
+ID: FSM-013
+Text: WHILE the Sensor is in Transition and the Autopilot is requesting Support and the Autopilot reports the correct active Mode, the Sensor shall change to Nominal.
+Pattern: State
+Source: FSM requirements, FSM-013
+Why: The source gives no reason.
+Risk: High
+Verify: Test: in Transition with a request for Support and the correct active Mode, one step later the Sensor is in Nominal.

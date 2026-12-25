@@ -1,0 +1,12 @@
+# Event guards for the autopilot sets, as Python boolean expressions over the inputs.
+# Taken from the FRET formulas in NASA's LMCPS case study.
+Inputs: standby, apfail, good, supported, limits
+Pilot in Control: standby
+Pilot not in Control: not standby
+Pilot not in Control without Failure: not standby and not apfail
+Good and Supported: good and supported
+Good and Supported without Control: good and supported and not standby
+not Good: not good
+not Good without Control: not good and not standby
+Failure: apfail
+Pilot in Control and Good: standby and good

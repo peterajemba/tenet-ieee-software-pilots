@@ -1,0 +1,107 @@
+{
+ "set": "autopilot_checked.tenet",
+ "events_without_guard": [],
+ "conflicts": [
+  {
+   "state": "Transition",
+   "a": [
+    "Pilot in Control",
+    "Standby",
+    [
+     "FSM-002"
+    ]
+   ],
+   "b": [
+    "Good and Supported",
+    "Nominal",
+    [
+     "FSM-003"
+    ]
+   ],
+   "witness": {
+    "standby": true,
+    "apfail": false,
+    "good": true,
+    "supported": true,
+    "limits": false
+   },
+   "assignments": 4
+  },
+  {
+   "state": "Nominal",
+   "a": [
+    "Pilot in Control",
+    "Standby",
+    [
+     "FSM-005"
+    ]
+   ],
+   "b": [
+    "not Good",
+    "Maneuver",
+    [
+     "FSM-004"
+    ]
+   ],
+   "witness": {
+    "standby": true,
+    "apfail": false,
+    "good": false,
+    "supported": false,
+    "limits": false
+   },
+   "assignments": 8
+  },
+  {
+   "state": "Maneuver",
+   "a": [
+    "Good and Supported",
+    "Transition",
+    [
+     "FSM-007"
+    ]
+   ],
+   "b": [
+    "Pilot in Control and Good",
+    "Standby",
+    [
+     "FSM-006"
+    ]
+   ],
+   "witness": {
+    "standby": true,
+    "apfail": false,
+    "good": true,
+    "supported": true,
+    "limits": false
+   },
+   "assignments": 4
+  },
+  {
+   "state": "Standby",
+   "a": [
+    "Pilot not in Control",
+    "Transition",
+    [
+     "FSM-008"
+    ]
+   ],
+   "b": [
+    "Failure",
+    "Maneuver",
+    [
+     "FSM-009"
+    ]
+   ],
+   "witness": {
+    "standby": false,
+    "apfail": true,
+    "good": false,
+    "supported": false,
+    "limits": false
+   },
+   "assignments": 8
+  }
+ ],
+ "overlaps_with_open_cells": 40
+}

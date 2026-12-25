@@ -1,0 +1,185 @@
+{
+ "summary": {
+  "cases": 1536,
+  "exceptions": 0,
+  "requirements_violated_v2": 3,
+  "violating_cases_v2": 48,
+  "requirements_violated_v1_outside_conflicts": 3,
+  "conflicts_resolved_as_NASA": 5,
+  "ids_in_code": 13,
+  "ids": [
+   "FSM-001",
+   "FSM-002",
+   "FSM-003",
+   "FSM-004",
+   "FSM-005",
+   "FSM-006",
+   "FSM-007",
+   "FSM-008",
+   "FSM-009",
+   "FSM-010",
+   "FSM-011",
+   "FSM-012",
+   "FSM-013"
+  ],
+  "unsettled_autopilot_cases": 576,
+  "unsettled_cases_state_kept": 552,
+  "fsm012_weak_region_cases": 256,
+  "fsm012_weak_region_to_transition": 0
+ },
+ "v2": {
+  "FSM-001": {
+   "cases": 96,
+   "violations": 0
+  },
+  "FSM-002": {
+   "cases": 192,
+   "violations": 0
+  },
+  "FSM-003": {
+   "cases": 48,
+   "violations": 12
+  },
+  "FSM-004": {
+   "cases": 96,
+   "violations": 0
+  },
+  "FSM-005": {
+   "cases": 192,
+   "violations": 0
+  },
+  "FSM-006": {
+   "cases": 96,
+   "violations": 0
+  },
+  "FSM-007": {
+   "cases": 48,
+   "violations": 12
+  },
+  "FSM-008": {
+   "cases": 96,
+   "violations": 24
+  },
+  "FSM-009": {
+   "cases": 192,
+   "violations": 0
+  },
+  "FSM-010": {
+   "cases": 256,
+   "violations": 0
+  },
+  "FSM-011": {
+   "cases": 128,
+   "violations": 0
+  },
+  "FSM-012": {
+   "cases": 128,
+   "violations": 0
+  },
+  "FSM-013": {
+   "cases": 128,
+   "violations": 0
+  }
+ },
+ "v1_outside_conflicts": {
+  "FSM-001": {
+   "cases": 96,
+   "violations": 0
+  },
+  "FSM-002": {
+   "cases": 144,
+   "violations": 0
+  },
+  "FSM-003": {
+   "cases": 48,
+   "violations": 12
+  },
+  "FSM-004": {
+   "cases": 96,
+   "violations": 0
+  },
+  "FSM-005": {
+   "cases": 96,
+   "violations": 0
+  },
+  "FSM-006": {
+   "cases": 48,
+   "violations": 0
+  },
+  "FSM-007": {
+   "cases": 48,
+   "violations": 12
+  },
+  "FSM-008": {
+   "cases": 96,
+   "violations": 24
+  },
+  "FSM-009": {
+   "cases": 96,
+   "violations": 0
+  },
+  "FSM-010": {
+   "cases": 128,
+   "violations": 0
+  },
+  "FSM-011": {
+   "cases": 128,
+   "violations": 0
+  },
+  "FSM-012": {
+   "cases": 128,
+   "violations": 0
+  },
+  "FSM-013": {
+   "cases": 128,
+   "violations": 0
+  }
+ },
+ "conflicts": {
+  "FSM-002+FSM-003": {
+   "counts": {
+    "a": 48,
+    "b": 0,
+    "neither": 0
+   },
+   "code_follows": "FSM-002",
+   "matches_NASA_repair": true
+  },
+  "FSM-004+FSM-005": {
+   "counts": {
+    "a": 0,
+    "b": 96,
+    "neither": 0
+   },
+   "code_follows": "FSM-005",
+   "matches_NASA_repair": true
+  },
+  "FSM-006+FSM-007": {
+   "counts": {
+    "a": 48,
+    "b": 0,
+    "neither": 0
+   },
+   "code_follows": "FSM-006",
+   "matches_NASA_repair": true
+  },
+  "FSM-008+FSM-009": {
+   "counts": {
+    "a": 0,
+    "b": 96,
+    "neither": 0
+   },
+   "code_follows": "FSM-009",
+   "matches_NASA_repair": true
+  },
+  "FSM-010+FSM-011": {
+   "counts": {
+    "a": 128,
+    "b": 0,
+    "neither": 0
+   },
+   "code_follows": "FSM-010",
+   "matches_NASA_repair": true
+  }
+ }
+}

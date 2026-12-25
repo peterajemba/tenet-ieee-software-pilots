@@ -1,0 +1,17 @@
+Inputs: standby, apfail, good, supported, limits
+standby off / apfail off / good off / supported off: not standby and not apfail and not good and not supported
+standby off / apfail off / good off / supported on: not standby and not apfail and not good and supported
+standby off / apfail off / good on / supported off: not standby and not apfail and good and not supported
+standby off / apfail off / good on / supported on: not standby and not apfail and good and supported
+standby off / apfail on / good off / supported off: not standby and apfail and not good and not supported
+standby off / apfail on / good off / supported on: not standby and apfail and not good and supported
+standby off / apfail on / good on / supported off: not standby and apfail and good and not supported
+standby off / apfail on / good on / supported on: not standby and apfail and good and supported
+standby on / apfail off / good off / supported off: standby and not apfail and not good and not supported
+standby on / apfail off / good off / supported on: standby and not apfail and not good and supported
+standby on / apfail off / good on / supported off: standby and not apfail and good and not supported
+standby on / apfail off / good on / supported on: standby and not apfail and good and supported
+standby on / apfail on / good off / supported off: standby and apfail and not good and not supported
+standby on / apfail on / good off / supported on: standby and apfail and not good and supported
+standby on / apfail on / good on / supported off: standby and apfail and good and not supported
+standby on / apfail on / good on / supported on: standby and apfail and good and supported

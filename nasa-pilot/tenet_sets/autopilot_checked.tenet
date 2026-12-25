@@ -1,0 +1,122 @@
+# Tenet translation of the English text of the Lockheed Martin FSM challenge
+# (autopilot part), as published in NASA FRET's LMCPS case study.
+# Translated by hand for the pilot. Each requirement keeps the English meaning;
+# nothing the English leaves open is settled here.
+Tenet: 0.1
+System: Autopilot
+
+Glossary:
+  Autopilot: the autopilot mode logic; on every step it reads its current state and the inputs and sets its next state.
+  Pilot: the pilot of the aircraft.
+  Control: the Pilot has control of the aircraft; the standby input is true.
+  Failure: the apfail input is true.
+  Good: the sensor data is good; the good input is true.
+  Supported: the system is supported; the supported input is true.
+  Limits Exceeded: the limits input is true; sensor limits are exceeded.
+  Pullup: the pullup output.
+  Transition: an autopilot state.
+  Nominal: an autopilot state.
+  Maneuver: an autopilot state.
+  Standby: an autopilot state.
+
+States: Transition, Nominal, Maneuver, Standby
+Events: Pilot in Control, Pilot not in Control, Good and Supported, not Good, Failure, Pilot in Control and Good
+
+State table:
+  Transition | Pilot in Control | Standby | FSM-002
+  Transition | Pilot not in Control | [unsettled] |
+  Transition | Good and Supported | Nominal | FSM-003
+  Transition | not Good | [unsettled] |
+  Transition | Failure | [unsettled] |
+  Transition | Pilot in Control and Good | [unsettled] |
+  Nominal | Pilot in Control | Standby | FSM-005
+  Nominal | Pilot not in Control | [unsettled] |
+  Nominal | Good and Supported | [unsettled] |
+  Nominal | not Good | Maneuver | FSM-004
+  Nominal | Failure | [unsettled] |
+  Nominal | Pilot in Control and Good | [unsettled] |
+  Maneuver | Pilot in Control | [unsettled] |
+  Maneuver | Pilot not in Control | [unsettled] |
+  Maneuver | Good and Supported | Transition | FSM-007
+  Maneuver | not Good | [unsettled] |
+  Maneuver | Failure | [unsettled] |
+  Maneuver | Pilot in Control and Good | Standby | FSM-006
+  Standby | Pilot in Control | [unsettled] |
+  Standby | Pilot not in Control | Transition | FSM-008
+  Standby | Good and Supported | [unsettled] |
+  Standby | not Good | [unsettled] |
+  Standby | Failure | Maneuver | FSM-009
+  Standby | Pilot in Control and Good | [unsettled] |
+
+ID: FSM-001
+Text: WHILE the Pilot is not in Control and the system is Supported and no Failure is present, WHEN Limits Exceeded is true, the Autopilot shall latch Pullup.
+Pattern: Complex
+Source: LMCPS FSM challenge, FSM-001
+Why: [not stated in the source]
+Risk: High
+Table: none, because Pullup is an output, not an autopilot state.
+Verify: Test: with the Pilot not in Control, the system Supported and no Failure, set Limits Exceeded; Pullup is set and stays set.
+
+ID: FSM-002
+Text: WHILE the Autopilot is in Transition and the Pilot is in Control, the Autopilot shall change to Standby.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-002
+Why: [not stated in the source]
+Risk: High
+Verify: Test: in Transition with the Pilot in Control, one step later the Autopilot is in Standby.
+
+ID: FSM-003
+Text: WHILE the Autopilot is in Transition and the system is Supported and the sensor data is Good, the Autopilot shall change to Nominal.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-003
+Why: [not stated in the source]
+Risk: High
+Verify: Test: in Transition with the system Supported and the sensor data Good, one step later the Autopilot is in Nominal.
+
+ID: FSM-004
+Text: WHILE the Autopilot is in Nominal and the sensor data is not Good, the Autopilot shall change to Maneuver.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-004 (no English in the source; written from FRET's formula)
+Why: [not stated in the source]
+Risk: High
+Verify: Test: in Nominal with the sensor data not Good, one step later the Autopilot is in Maneuver.
+
+ID: FSM-005
+Text: WHILE the Autopilot is in Nominal and the Pilot is in Control, the Autopilot shall change to Standby.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-005
+Why: [not stated in the source]
+Risk: High
+Verify: Test: in Nominal with the Pilot in Control, one step later the Autopilot is in Standby.
+
+ID: FSM-006
+Text: WHILE the Autopilot is in Maneuver and the Pilot is in Control and the sensor data is Good, the Autopilot shall change to Standby.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-006
+Why: [not stated in the source]
+Risk: High
+Verify: Test: in Maneuver with the Pilot in Control and the sensor data Good, one step later the Autopilot is in Standby.
+
+ID: FSM-007
+Text: WHILE the Autopilot is in [Maneuver] and the system is Supported and the sensor data is Good, the Autopilot shall change to Transition.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-007 (the English names the state PULLUP)
+Why: [not stated in the source]
+Risk: High
+Verify: Test: in Maneuver with the system Supported and the sensor data Good, one step later the Autopilot is in Transition.
+
+ID: FSM-008
+Text: WHILE the Autopilot is in Standby and the Pilot is not in Control, the Autopilot shall change to Transition.
+Pattern: State
+Source: LMCPS FSM challenge, FSM-008
+Why: [not stated in the source]
+Risk: High
+Verify: Test: in Standby with the Pilot not in Control, one step later the Autopilot is in Transition.
+
+ID: FSM-009
+Text: WHILE the Autopilot is in Standby, IF a Failure is present, THEN the Autopilot shall change to Maneuver.
+Pattern: Complex
+Source: LMCPS FSM challenge, FSM-009
+Why: [not stated in the source]
+Risk: High
+Verify: Test: in Standby with a Failure, one step later the Autopilot is in Maneuver.

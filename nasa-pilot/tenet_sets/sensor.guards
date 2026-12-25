@@ -1,0 +1,6 @@
+# Event guards for the sensor sets, as Python boolean expressions over the inputs.
+Inputs: request, limits, mode
+Support not requested: not request
+Limits Exceeded: limits
+Support not requested and limits not exceeded: not request and not limits
+Support requested and correct Mode: request and mode

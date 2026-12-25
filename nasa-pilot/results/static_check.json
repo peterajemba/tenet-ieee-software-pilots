@@ -1,0 +1,426 @@
+{
+ "summary": {
+  "sentences": 38,
+  "sentences_with_any_error": 35,
+  "sentences_with_no_finding": 3,
+  "findings_per_rule": {
+   "N01": 3,
+   "N02": 2,
+   "N03": 1,
+   "N06": 2,
+   "N07": 79,
+   "N08": 50
+  },
+  "sentences_per_rule": {
+   "N01": 3,
+   "N02": 2,
+   "N03": 1,
+   "N06": 2,
+   "N07": 31,
+   "N08": 18
+  },
+  "starts_with_EARS_keyword": 0
+ },
+ "rows": [
+  {
+   "id": "AP-003D",
+   "text": "The roll reference shall be set to the cockpit turn knob command, up to a 30 degree limit, if the turn knob is commanding 3 degrees or more in either direction. (we removed the \"up to a 30 degree limit\" part)",
+   "system": "roll",
+   "findings": []
+  },
+  {
+   "id": "NN-004",
+   "text": "The absolute error between the zt truth data and the output z shall never exceed a tolerance of 0.01, for the equivalent input of (xt, yt).",
+   "system": "absolute",
+   "findings": [
+    "N08 error: the number 0.01 has no unit."
+   ]
+  },
+  {
+   "id": "FSM-002",
+   "text": "The autopilot shall change states from TRANSITION to STANDBY when the pilot is in control (standby).",
+   "system": "autopilot",
+   "findings": [
+    "N07 error: 'TRANSITION' is capitalized but isn't in the glossary.",
+    "N07 error: 'STANDBY' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "AP-002",
+   "text": "Roll Autopilot shall engage when the pilot selects the autopilot engage switch in the cockpit and disengage when the switch is deselected. When not engaged, the command to the roll actuator shall be zero.",
+   "system": "Roll",
+   "findings": [
+    "N01 error: 2 'shall' found; split it into one requirement per 'shall'.",
+    "N07 error: 'Autopilot' is capitalized but isn't in the glossary.",
+    "N07 error: 'When' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "EUL-001A",
+   "text": "The Rotation Matrix Output, DCM321, of this Function Shall Equal a 3x3 Matrix Product of a 3x3 Euler 3 (Roll) Rotation Matrix times a 3x3 Euler 2 (Pitch) Rotation Matrix times a 3x3 Euler 1 (Heading) Rotation Matrix.",
+   "system": "Rotation",
+   "findings": [
+    "N06 warning: pronoun 'this'; name the thing again.",
+    "N07 error: 'Matrix Output' is capitalized but isn't in the glossary.",
+    "N07 error: 'DCM321' is capitalized but isn't in the glossary.",
+    "N07 error: 'Function Shall Equal' is capitalized but isn't in the glossary.",
+    "N07 error: 'Matrix Product' is capitalized but isn't in the glossary.",
+    "N07 error: 'Euler' is capitalized but isn't in the glossary.",
+    "N07 error: 'Roll' is capitalized but isn't in the glossary.",
+    "N07 error: 'Matrix' is capitalized but isn't in the glossary.",
+    "N07 error: 'Pitch' is capitalized but isn't in the glossary.",
+    "N07 error: 'Heading' is capitalized but isn't in the glossary.",
+    "N08 error: the number 3 has no unit.",
+    "N08 error: the number 2 has no unit.",
+    "N08 error: the number 1 has no unit."
+   ]
+  },
+  {
+   "id": "FSM-005",
+   "text": "The autopilot shall change states from NOMINAL to STANDBYwhen the pilot is in control (standby).",
+   "system": "autopilot",
+   "findings": [
+    "N07 error: 'NOMINAL' is capitalized but isn't in the glossary.",
+    "N07 error: 'STANDBYwhen' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "SWIM-002",
+   "text": "2. When a low speed warning is allowed, as computed by the SWIM Airspeed algorithm, a low speed warning shall be true when the vehicle air data impact pressure is less than the warning trigger for minimum impact pressure in which a safe AGCAS evasive maneuver can be accomplished where: The warning trigger for minimum impact pressure in which a safe AGCAS evasive maneuver can be accomplished is computed as SWIM_Qcmin_lbspft2 = [(-2.0906 + 0.020306*Auto GCAS Minimum Vcas) + 0.1] * (70.7184 (lbspft2/in Hg))",
+   "system": "2.",
+   "findings": [
+    "N02 error: start with WHEN, WHILE, IF or WHERE, or with the system's name (2.).",
+    "N07 error: 'When' is capitalized but isn't in the glossary.",
+    "N07 error: 'SWIM Airspeed' is capitalized but isn't in the glossary.",
+    "N07 error: 'AGCAS' is capitalized but isn't in the glossary.",
+    "N07 error: 'The' is capitalized but isn't in the glossary.",
+    "N07 error: 'SWIM_Qcmin_lbspft2' is capitalized but isn't in the glossary.",
+    "N07 error: 'Hg' is capitalized but isn't in the glossary.",
+    "N08 error: the number 2 has no unit.",
+    "N08 error: the number 70.7184 has no unit."
+   ]
+  },
+  {
+   "id": "TSM-001",
+   "text": "In the no-fail state, a mis-compare, which shall be characterized by one branch differing with the other two branches by a unique trip level that lasts for more than the persistence limit, shall be reported to failure management as a failure.",
+   "system": "In",
+   "findings": [
+    "N01 error: 2 'shall' found; split it into one requirement per 'shall'."
+   ]
+  },
+  {
+   "id": "FSM-003",
+   "text": "The autopilot shall change states from TRANSITION to NOMINAL when the system is supported and sensor data is good.",
+   "system": "autopilot",
+   "findings": [
+    "N07 error: 'TRANSITION' is capitalized but isn't in the glossary.",
+    "N07 error: 'NOMINAL' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "FSM-008v1",
+   "text": "The autopilot shall change states from STANDBY to TRANSITION when the pilot is not in control (not standby)",
+   "system": "autopilot",
+   "findings": [
+    "N07 error: 'STANDBY' is capitalized but isn't in the glossary.",
+    "N07 error: 'TRANSITION' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "FSM-011v1",
+   "text": "The sensor shall change states from NOMINAL to TRANSITION when the autopilot is not requesting support (not request)",
+   "system": "sensor",
+   "findings": [
+    "N07 error: 'NOMINAL' is capitalized but isn't in the glossary.",
+    "N07 error: 'TRANSITION' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "REG-004",
+   "text": "The Inner Loop Airspeed Regulator Shall not command translational axial accelerations greater than the capability of the system (32 ft/sec2) for durations exceeding 100 frames (1 second @ 100 hz).",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Airspeed Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 32 has no unit.",
+    "N08 error: the number 100 has no unit.",
+    "N08 error: the number 100 has no unit."
+   ]
+  },
+  {
+   "id": "REG-001",
+   "text": "The Inner Loop Roll Regulator Shall not command angular roll accelerations greater than the capability of the system (50 deg/sec2) for durations exceeding 100 frames (1 second @ 100 hz).",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Roll Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 50 has no unit.",
+    "N08 error: the number 100 has no unit.",
+    "N08 error: the number 100 has no unit."
+   ]
+  },
+  {
+   "id": "REG-006",
+   "text": "The Inner Loop Roll Regulator Shall not command transient changes in angular roll acceleration greater than 50 deg/sec2/sec.",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Roll Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 50 has no unit."
+   ]
+  },
+  {
+   "id": "FSM-009",
+   "text": "The autopilot shall change states from STANDBY to MANEUVER when a failure occurs (apfail)",
+   "system": "autopilot",
+   "findings": [
+    "N07 error: 'STANDBY' is capitalized but isn't in the glossary.",
+    "N07 error: 'MANEUVER' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "REG-005",
+   "text": "The Inner Loop Height Regulator Shall not command translational height accelerations greater than the capability of the system (32 ft/sec2) for durations exceeding 100 frames (1 second @ 100 hz).",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Height Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 32 has no unit.",
+    "N08 error: the number 100 has no unit.",
+    "N08 error: the number 100 has no unit."
+   ]
+  },
+  {
+   "id": "FSM-004v2",
+   "text": "The autopilot shall change states from NOMINAL to STANDBY when the pilot is in contronl (standby)",
+   "system": "autopilot",
+   "findings": [
+    "N07 error: 'NOMINAL' is capitalized but isn't in the glossary.",
+    "N07 error: 'STANDBY' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "REG-007",
+   "text": "The Inner Loop Pitch Regulator Shall not command transient changes in angular pitch acceleration greater than 50 deg/sec2/sec.",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Pitch Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 50 has no unit."
+   ]
+  },
+  {
+   "id": "AP-000",
+   "text": "The altitude hold autopilot shall maintain altitude within 35 feet of the initial condition.",
+   "system": "altitude",
+   "findings": [
+    "N08 error: the number 35 has no unit."
+   ]
+  },
+  {
+   "id": "EUL-002A",
+   "text": "The Body Vector Output, Vb, of this Function Shall Equal a 3x1 Vector Product of the 3x3 Rotation Matrix Output, DCM321, times the Input Inertial Vector, Vi.",
+   "system": "Body",
+   "findings": [
+    "N06 warning: pronoun 'this'; name the thing again.",
+    "N07 error: 'Vector Output' is capitalized but isn't in the glossary.",
+    "N07 error: 'Vb' is capitalized but isn't in the glossary.",
+    "N07 error: 'Function Shall Equal' is capitalized but isn't in the glossary.",
+    "N07 error: 'Vector Product' is capitalized but isn't in the glossary.",
+    "N07 error: 'Rotation Matrix Output' is capitalized but isn't in the glossary.",
+    "N07 error: 'DCM321' is capitalized but isn't in the glossary.",
+    "N07 error: 'Input Inertial Vector' is capitalized but isn't in the glossary.",
+    "N07 error: 'Vi' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "REG-008",
+   "text": "The Inner Loop Yaw Regulator Shall not command transient changes in angular yaw acceleration greater than 50 deg/sec2/sec.",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Yaw Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 50 has no unit."
+   ]
+  },
+  {
+   "id": "NN-003A",
+   "text": "3. Using a first order finite backward difference equation, the spatial derivatives of \u0394z/ \u0394xt = (z(n,1)-z(n-1))/(xt(n,1)-xt(n-1,1) and \u0394z/ \u0394yt = (z(n,1)-z(n-1))/(yt(n,1)-yt(n-1,1) shall never exceed a top bound of +10 or bottom bound of -35 (e.g. -35 <= \u0394z/ \u0394(xt,yt) <= 10), where n denotes an index to the current values and n-1 denotes the prior values in the included truth data for xt and yt.",
+   "system": "3.",
+   "findings": [
+    "N02 error: start with WHEN, WHILE, IF or WHERE, or with the system's name (3.).",
+    "N07 error: 'Using' is capitalized but isn't in the glossary.",
+    "N08 error: the number 3 has no unit.",
+    "N08 error: the number 1 has no unit.",
+    "N08 error: the number 1 has no unit.",
+    "N08 error: the number 1 has no unit.",
+    "N08 error: the number 1 has no unit.",
+    "N08 error: the number 1 has no unit.",
+    "N08 error: the number 1 has no unit.",
+    "N08 error: the number 10 has no unit.",
+    "N08 error: the number 10 has no unit."
+   ]
+  },
+  {
+   "id": "FSM-012",
+   "text": "The sensor shall change states from FAULT to TRANSITION when the autopilot is not requesting support (not request) and limits are not exceeded (not limits)",
+   "system": "sensor",
+   "findings": [
+    "N07 error: 'FAULT' is capitalized but isn't in the glossary.",
+    "N07 error: 'TRANSITION' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "REG-009",
+   "text": "The Inner Loop Airspeed Regulator Shall not command transient changes in translational axial acceleration greater than 32 ft/sec2/sec.",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Airspeed Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 32 has no unit."
+   ]
+  },
+  {
+   "id": "FSM-010",
+   "text": "The sensor shall change states from NOMINAL to FAULT when limits are exceeded",
+   "system": "sensor",
+   "findings": [
+    "N07 error: 'NOMINAL' is capitalized but isn't in the glossary.",
+    "N07 error: 'FAULT' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "AP-001",
+   "text": "Roll Autopilot shall engage when the pilot selects the autopilot engage switch in the cockpit and disengage when the switch is deselected. When not engaged, the command to the roll actuator shall be zero.",
+   "system": "Roll",
+   "findings": [
+    "N01 error: 2 'shall' found; split it into one requirement per 'shall'.",
+    "N07 error: 'Autopilot' is capitalized but isn't in the glossary.",
+    "N07 error: 'When' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "NN-002",
+   "text": "The minimum value of the NN output, z, shall always be greater than or equal to -0.2, regardless of the input values",
+   "system": "minimum",
+   "findings": [
+    "N07 error: 'NN' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "FSM-013",
+   "text": "The sensor shall change states from TRANSITION to NOMINAL when the autopilot is requesting support (request) and the autopilot reports the correct active mode (mode)",
+   "system": "sensor",
+   "findings": [
+    "N07 error: 'TRANSITION' is capitalized but isn't in the glossary.",
+    "N07 error: 'NOMINAL' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "SWIM-001a",
+   "text": "The SWIM Airspeed algorithm shall output the minimum AGCAS airspeed required to perform a 2g flyup as follows: Auto GCAS Minimum Vcas (knots) = SQRT{[2*Load Factor*Gross Weight]/[Air Density at sea level * Coefficient of Lift Max*Wing Area]} / 1.6891 (ft/s/knots) where Load Factor = 2 gs Gross weight of the aircraft Air Density at sea level = 0.0023769 slugs/ft^3 Coefficient of Lift Max = 1.24 (CAT I) and 1.10 (CAT III) Wing Area of the F-16 = 300 ft^2 Thus, IF CAT I, Auto GCAS Minimum Vcas (knots) = 1.25921 * SQRT(Gross Weight) + 10.0 IF CAT III, Auto GCAS Minimum Vcas (knots) = 1.33694 * SQRT(Gross Weight) + 10.0",
+   "system": "SWIM",
+   "findings": [
+    "N03 error: IF with no THEN.",
+    "N07 error: 'Airspeed' is capitalized but isn't in the glossary.",
+    "N07 error: 'AGCAS' is capitalized but isn't in the glossary.",
+    "N07 error: 'Auto GCAS Minimum Vcas' is capitalized but isn't in the glossary.",
+    "N07 error: 'SQRT' is capitalized but isn't in the glossary.",
+    "N07 error: 'Load Factor' is capitalized but isn't in the glossary.",
+    "N07 error: 'Gross' is capitalized but isn't in the glossary.",
+    "N07 error: 'Air Density' is capitalized but isn't in the glossary.",
+    "N07 error: 'Coefficient' is capitalized but isn't in the glossary.",
+    "N07 error: 'Lift Max' is capitalized but isn't in the glossary.",
+    "N07 error: 'CAT I' is capitalized but isn't in the glossary.",
+    "N07 error: 'CAT III' is capitalized but isn't in the glossary.",
+    "N07 error: 'Wing Area' is capitalized but isn't in the glossary.",
+    "N07 error: 'F-16' is capitalized but isn't in the glossary.",
+    "N07 error: 'Thus' is capitalized but isn't in the glossary.",
+    "N07 error: 'Gross Weight' is capitalized but isn't in the glossary.",
+    "N08 error: the number 1.6891 has no unit.",
+    "N08 error: the number 2 has no unit.",
+    "N08 error: the number 0.0023769 has no unit.",
+    "N08 error: the number 3 has no unit.",
+    "N08 error: the number 1.24 has no unit.",
+    "N08 error: the number 1.10 has no unit.",
+    "N08 error: the number 300 has no unit.",
+    "N08 error: the number 2 has no unit.",
+    "N08 error: the number 1.25921 has no unit.",
+    "N08 error: the number 10.0 has no unit.",
+    "N08 error: the number 1.33694 has no unit.",
+    "N08 error: the number 10.0 has no unit."
+   ]
+  },
+  {
+   "id": "FSM-007",
+   "text": "The autopilot shall change states from PULLUP to TRANSITION when the system is supported and sensor data is good",
+   "system": "autopilot",
+   "findings": [
+    "N07 error: 'PULLUP' is capitalized but isn't in the glossary.",
+    "N07 error: 'TRANSITION' is capitalized but isn't in the glossary."
+   ]
+  },
+  {
+   "id": "REG-010",
+   "text": "The Inner Loop Height Regulator Shall not command transient changes in translational height acceleration greater than 32 ft/sec2/sec.",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Height Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 32 has no unit."
+   ]
+  },
+  {
+   "id": "NN-001",
+   "text": "The maximum value of NN output, z, shall always be less than or equal to 1.1, regardless of the input values",
+   "system": "maximum",
+   "findings": [
+    "N07 error: 'NN' is capitalized but isn't in the glossary.",
+    "N08 error: the number 1.1 has no unit."
+   ]
+  },
+  {
+   "id": "REG-002",
+   "text": "The Inner Loop Pitch Regulator shall not command angular pitch accelerations greater than the capability of the system (50 deg/sec2) for durations exceeding 100 frames (1 second @ 100 hz).",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Pitch Regulator' is capitalized but isn't in the glossary.",
+    "N08 error: the number 50 has no unit.",
+    "N08 error: the number 100 has no unit.",
+    "N08 error: the number 100 has no unit."
+   ]
+  },
+  {
+   "id": "FSM-001v1",
+   "text": "Exceeding sensor limits shall latch an autopilot pullup when the pilot is not in control (not standby) and the system is supported without failures (not apfail).",
+   "system": "Exceeding",
+   "findings": []
+  },
+  {
+   "id": "TSM-003a",
+   "text": "In the single fail state, a good channel average of the remaining two good branches shall be used to determine the selected value (1)",
+   "system": "In",
+   "findings": [
+    "N08 error: the number 1 has no unit."
+   ]
+  },
+  {
+   "id": "REG-003",
+   "text": "The Inner Loop Yaw Regulator Shall not command angular yaw accelerations greater than the capability of the system (50 deg/sec2) for durations exceeding 100 frames (1 second @ 100 hz).",
+   "system": "Inner",
+   "findings": [
+    "N07 error: 'Loop Yaw Regulator Shall' is capitalized but isn't in the glossary.",
+    "N08 error: the number 50 has no unit.",
+    "N08 error: the number 100 has no unit.",
+    "N08 error: the number 100 has no unit."
+   ]
+  },
+  {
+   "id": "AP-003C",
+   "text": "The roll hold reference shall be set to 30 degrees in the same direction as the actual roll angle if the actual roll angle is greater than 30 degrees at the time of roll hold engagement.",
+   "system": "roll",
+   "findings": []
+  },
+  {
+   "id": "FSM-006",
+   "text": "The autopilot shall change states from MANEUVER to STANDBY when the pilot is in control (standby) and sensor data is good",
+   "system": "autopilot",
+   "findings": [
+    "N07 error: 'MANEUVER' is capitalized but isn't in the glossary.",
+    "N07 error: 'STANDBY' is capitalized but isn't in the glossary."
+   ]
+  }
+ ]
+}
